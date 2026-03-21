@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protected Page</title>
+</head>
+<body>
+
+  <!-- Encrypted URL envelope injected by build.js -->
+  <script id="url-envelope" type="application/json">/* BROB_URL_ENVELOPE */</script>
+
+  <!-- Password gate (visible before unlock) -->
+  <section id="brob-locked">
+    <form id="brob-form">
+      <label for="brob-password">Password</label>
+      <input id="brob-password" type="password" autocomplete="current-password" required />
+      <button id="brob-submit" type="submit">Unlock</button>
+    </form>
+    <p id="brob-status" aria-live="polite"></p>
+    <p id="brob-error" role="alert"></p>
+  </section>
+
+  <!-- Protected content (hidden until unlock succeeds) -->
+  <section id="brob-unlocked" hidden>
+    <!--
+      Add elements with data-brob="key" wherever sensitive data should appear.
+      The key must match a top-level property in your data.json payload.
+      Example:
+        <p data-brob="greeting"></p>
+        <span data-brob="accountNumber"></span>
+    -->
+  </section>
+
+  <script>
+    /* BROB_DECRYPT_SCRIPT */
+  </script>
+</body>
+</html>

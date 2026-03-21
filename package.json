@@ -1,0 +1,11 @@
+{
+  "name": "brollobfuscate",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "brollobfuscate": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.js"
+  }
+}
