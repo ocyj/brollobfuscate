@@ -160,6 +160,8 @@ Customize `src/template.html` first to add your content and styling.
 
 ## Demo
 
+Live at **https://ocyj.github.io/brollobfuscate/** — password: `valet`
+
 A fictional private dinner club member portal is included under `demo/`.
 
 **1. Start a local file server** in the project root (the built page will fetch `data.json` from it):
