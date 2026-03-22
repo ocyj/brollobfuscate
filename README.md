@@ -158,6 +158,40 @@ Customize `src/template.html` first to add your content and styling.
 
 ---
 
+## Demo
+
+A fictional private dinner club member portal is included under `demo/`.
+
+**1. Start a local file server** in the project root (the built page will fetch `data.json` from it):
+
+```sh
+npx serve .
+# serving at http://localhost:3000
+```
+
+**2. Encrypt the demo data:**
+
+```sh
+node src/cli.js encrypt-all \
+  --password "velvet" \
+  --url      "http://localhost:3000/dist/data.json" \
+  --data     "demo/source-data.json" \
+  --out      "dist"
+```
+
+**3. Build the demo page:**
+
+```sh
+node src/build.js \
+  --template demo/demo.html \
+  --envelope dist/url-envelope.json \
+  --out      dist/index.html
+```
+
+**4. Open `http://localhost:3000/dist/index.html`** in a browser and enter the password `velvet`.
+
+---
+
 ## Running tests
 
 ```sh
