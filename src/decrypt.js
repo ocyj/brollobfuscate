@@ -18,6 +18,27 @@
 
 const PBKDF2_ITERATIONS = 600_000;
 
+const DEFAULT_MESSAGES = {
+  deriving: 'Deriving key\u2026',
+  fetching: 'Fetching data\u2026',
+  decrypting: 'Decrypting data\u2026',
+  wrongPassword: 'Incorrect password. Please try again.',
+  fetchError: 'Could not load data: ',
+  decryptError: 'Data decryption failed \u2014 the file may be corrupted.',
+};
+
+function loadMessages() {
+  const el = document.getElementById('brob-messages');
+  if (!el) return { ...DEFAULT_MESSAGES };
+  try {
+    return { ...DEFAULT_MESSAGES, ...JSON.parse(el.textContent) };
+  } catch {
+    return { ...DEFAULT_MESSAGES };
+  }
+}
+
+const msg = loadMessages();
+
 function fromBase64(str) {
   return Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
 }
@@ -89,7 +110,7 @@ function populatePage(data) {
 // ---------------------------------------------------------------------------
 
 async function unlock(password) {
-  showStatus('Deriving key…');
+  showStatus(msg.deriving);
   showError('');
 
   // Step 1: read embedded URL envelope
@@ -104,14 +125,14 @@ async function unlock(password) {
   } catch (e) {
     if (e.message === 'wrong-password') {
       showStatus('');
-      showError('Incorrect password. Please try again.');
+      showError(msg.wrongPassword);
       return;
     }
     throw e;
   }
 
   // Step 3: fetch data.json
-  showStatus('Fetching data…');
+  showStatus(msg.fetching);
   let dataEnvelope;
   try {
     const res = await fetch(dataUrl);
@@ -119,19 +140,19 @@ async function unlock(password) {
     dataEnvelope = await res.json();
   } catch (e) {
     showStatus('');
-    showError(`Could not load data: ${e.message}`);
+    showError(`${msg.fetchError}${e.message}`);
     return;
   }
 
   // Step 4: decrypt data payload
-  showStatus('Decrypting data…');
+  showStatus(msg.decrypting);
   let data;
   try {
     const plaintext = await decryptEnvelope(dataEnvelope, password);
     data = JSON.parse(plaintext);
   } catch (e) {
     showStatus('');
-    showError('Data decryption failed — the file may be corrupted.');
+    showError(msg.decryptError);
     return;
   }
 

@@ -142,6 +142,34 @@ Add `data-brob="key"` to any element that should be populated from your data. Th
 <span data-brob="accountNumber"></span>
 ```
 
+### 7. (Optional) Custom messages / localisation
+
+By default, `decrypt.js` shows English status and error messages. To override them (e.g. for a Swedish site), add a `<script>` tag with id `brob-messages`:
+
+```html
+<script id="brob-messages" type="application/json">
+{
+  "deriving": "Härleder nyckel…",
+  "fetching": "Hämtar data…",
+  "decrypting": "Dekrypterar…",
+  "wrongPassword": "Fel lösenord. Försök igen.",
+  "fetchError": "Kunde inte ladda data: ",
+  "decryptError": "Dekryptering misslyckades — filen kan vara skadad."
+}
+</script>
+```
+
+Any key you omit falls back to the English default. The available keys are:
+
+| Key | Default (English) |
+|---|---|
+| `deriving` | Deriving key… |
+| `fetching` | Fetching data… |
+| `decrypting` | Decrypting data… |
+| `wrongPassword` | Incorrect password. Please try again. |
+| `fetchError` | Could not load data: |
+| `decryptError` | Data decryption failed — the file may be corrupted. |
+
 ---
 
 ## Optional: turnkey page via build.js
