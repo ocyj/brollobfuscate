@@ -90,15 +90,22 @@ function showError(msg) {
 /**
  * Fill in sensitive content slots.
  * The template.html should contain elements with data-brob="key" attributes.
- * Each matching element's textContent (or innerHTML) is set from data[key].
+ * Each matching element's textContent is set from data[key].
+ *
+ * Elements with data-brob-href="key" get their href attribute set from data[key].
+ * Both attributes can be combined on a single element.
  *
  * @param {object} data — decrypted JSON object from data.json
  */
 function populatePage(data) {
-  document.querySelectorAll('[data-brob]').forEach((el) => {
+  document.querySelectorAll('[data-brob], [data-brob-href]').forEach((el) => {
     const key = el.dataset.brob;
-    if (key in data) {
+    if (key && key in data) {
       el.textContent = data[key];
+    }
+    const hrefKey = el.dataset.brobHref;
+    if (hrefKey && hrefKey in data) {
+      el.setAttribute('href', data[hrefKey]);
     }
   });
   document.getElementById('brob-locked')?.remove();

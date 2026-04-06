@@ -5,5 +5,6 @@
   "nextDinner": "Friday 4 April, 7 pm — The Velvet Cellar, Kungsholmen",
   "menuPreview": "Bouillabaisse · Rack of lamb · Crème brûlée",
   "guestCode": "BROLLO-1234",
-  "balance": "€ 40.00 credit"
+  "balance": "€ 40.00 credit",
+  "portalUrl": "https://thevelvetcellar.example.com/members"
 }

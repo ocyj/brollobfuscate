@@ -142,6 +142,24 @@ Add `data-brob="key"` to any element that should be populated from your data. Th
 <span data-brob="accountNumber"></span>
 ```
 
+#### Obfuscating links
+
+To hide a URL from page source, use `data-brob-href="key"` on an `<a>` tag. The `href` attribute is set from decrypted data at runtime — no JS switch-and-bait needed:
+
+```html
+<a data-brob="linkLabel" data-brob-href="linkUrl">placeholder</a>
+```
+
+With data:
+```json
+{
+  "linkLabel": "Secret Portal",
+  "linkUrl": "https://example.com/secret"
+}
+```
+
+Both attributes are optional and independent — use `data-brob-href` alone to protect only the URL, `data-brob` alone for text, or combine them on one element.
+
 ### 7. (Optional) Custom messages / localisation
 
 By default, `decrypt.js` shows English status and error messages. To override them (e.g. for a Swedish site), add a `<script>` tag with id `brob-messages`:

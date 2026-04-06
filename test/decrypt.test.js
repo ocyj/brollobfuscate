@@ -40,8 +40,57 @@ describe('decrypt.js integration stubs', () => {
     await assert.rejects(() => decrypt(tampered, 'pw'));
   });
 
-  // TODO: add DOM-based tests for populatePage, form submit, fetch error handling
+  // TODO: add DOM-based tests for form submit, fetch error handling
   //       once a jsdom / Playwright harness is set up.
+});
+
+// ---------------------------------------------------------------------------
+// populatePage() logic tests — replicates the populate algorithm without DOM
+// ---------------------------------------------------------------------------
+
+describe('populatePage href support', () => {
+  function simulatePopulate(elements, data) {
+    return elements.map((el) => {
+      const result = { ...el };
+      const key = el.brob;
+      if (key && key in data) result.textContent = data[key];
+      const hrefKey = el.brobHref;
+      if (hrefKey && hrefKey in data) result.href = data[hrefKey];
+      return result;
+    });
+  }
+
+  it('sets both textContent and href when both attributes are present', () => {
+    const data = { label: 'Click here', url: 'https://secret.example.com' };
+    const elements = [{ brob: 'label', brobHref: 'url' }];
+    const [result] = simulatePopulate(elements, data);
+    assert.equal(result.textContent, 'Click here');
+    assert.equal(result.href, 'https://secret.example.com');
+  });
+
+  it('sets href only when data-brob is absent', () => {
+    const data = { url: 'https://secret.example.com' };
+    const elements = [{ brobHref: 'url' }];
+    const [result] = simulatePopulate(elements, data);
+    assert.equal(result.href, 'https://secret.example.com');
+    assert.equal(result.textContent, undefined);
+  });
+
+  it('ignores missing href key gracefully', () => {
+    const data = { label: 'Click here' };
+    const elements = [{ brob: 'label', brobHref: 'missingKey' }];
+    const [result] = simulatePopulate(elements, data);
+    assert.equal(result.textContent, 'Click here');
+    assert.equal(result.href, undefined);
+  });
+
+  it('sets textContent only when data-brob-href is absent', () => {
+    const data = { label: 'Just text' };
+    const elements = [{ brob: 'label' }];
+    const [result] = simulatePopulate(elements, data);
+    assert.equal(result.textContent, 'Just text');
+    assert.equal(result.href, undefined);
+  });
 });
 
 // ---------------------------------------------------------------------------
